@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grand Canyon Gaming + AI Hub — GCU Partnership Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0014;--bg1:#120723;--bg2:#1E0A3C;--bg3:#2A1050;
+  --p:#7C3AED;--pv:#8B5CF6;--pl:#A855F7;--ps:#C084FC;
+  --gold:#F59E0B;--green:#10B981;--blue:#3B82F6;--red:#EF4444;
+  --wh:#FFFFFF;--off:#F5F5F5;--mut:#9CA3AF;--bdr:#374151;
+  --bdrp:rgba(124,58,237,0.22);
+  --sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px;
+  --r:8px;--r-lg:12px;
+  --glow-p:0 0 32px rgba(124,58,237,0.22);--glow-g:0 0 32px rgba(245,158,11,0.18);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--wh);font-family:'DM Sans',sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;opacity:.4;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E")}
+a{color:var(--pl);text-decoration:none;border-bottom:1px solid rgba(168,85,247,.3);transition:color .15s,border-color .15s}
+a:hover{color:var(--ps);border-color:var(--ps)}
+a.clean{border-bottom:none}
+.z{position:relative;z-index:1}
+.container{max-width:1160px;margin:0 auto;padding:0 64px;position:relative;z-index:1}
+section{padding:96px 0;position:relative}
+section+section{border-top:1px solid rgba(55,65,81,.45)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(11,0,20,.93);backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid var(--bdrp);height:52px;display:flex;align-items:center}
+.nav-inner{max-width:1160px;margin:0 auto;padding:0 64px;width:100%;display:flex;align-items:center;gap:16px}
+.nav-logo{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--pl);margin-right:24px;white-space:nowrap;text-decoration:none;border:none}
+.nav-logo:hover{color:var(--ps);border:none}
+.nav-links{display:flex;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--mut);text-decoration:none;border:none;text-transform:uppercase;padding:0 20px;height:52px;display:flex;align-items:center;border-right:1px solid rgba(55,65,81,.35);white-space:nowrap;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--wh);background:rgba(124,58,237,.1);border-color:rgba(55,65,81,.35)}
+.nav-badge{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;color:var(--pl);border:1px solid var(--bdrp);background:rgba(124,58,237,.1);padding:4px 10px;border-radius:4px;white-space:nowrap}
+
+/* HERO */
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;padding:96px 0 72px}
+.hero-glow{position:absolute;width:1100px;height:700px;background:radial-gradient(ellipse,rgba(124,58,237,.26) 0%,transparent 66%);top:-120px;left:50%;transform:translateX(-50%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(124,58,237,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,.055) 1px,transparent 1px);background-size:68px 68px;mask-image:linear-gradient(to bottom,transparent,black 15%,black 75%,transparent);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;margin-bottom:28px}
+.eline{width:28px;height:1px;background:linear-gradient(90deg,var(--p),var(--pl))}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,11vw,144px);line-height:.88;letter-spacing:.025em;margin-bottom:24px}
+.hero-h1 em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--pl);letter-spacing:0}
+.hero-sub{font-size:clamp(14px,1.6vw,17px);font-weight:300;color:var(--mut);max-width:620px;line-height:1.72;margin-bottom:48px}
+.hero-sub strong{color:var(--wh);font-weight:600}
+.hero-sub a{color:var(--pl)}
+
+/* STAT BAR */
+.stat-bar{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--bdrp);border-radius:var(--r);overflow:hidden;background:rgba(18,7,35,.85);backdrop-filter:blur(14px)}
+.sbi{padding:20px 24px;border-right:1px solid var(--bdrp)}
+.sbi:last-child{border-right:none}
+.sbi-n{font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1;margin-bottom:4px}
+.sbi-n.g{color:var(--gold)}.sbi-n.p{color:var(--pl)}.sbi-n.gr{color:var(--green)}
+.sbi-l{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);line-height:1.4}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:5px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* SECTION HEADERS */
+.sh{margin-bottom:56px}
+.sh .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--pl);display:block;margin-bottom:12px}
+.sh .lbl-g{color:var(--gold)}
+.sh h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,4.5vw,60px);line-height:1;letter-spacing:.02em;margin-bottom:12px}
+.sh h2 em{font-style:normal;color:var(--pl)}
+.sh h2 .g{color:var(--gold)}
+.sh p{font-size:15px;color:var(--mut);max-width:640px;line-height:1.72}
+.sh p strong{color:var(--wh)}
+
+/* CALLOUT */
+.callout{background:linear-gradient(135deg,rgba(124,58,237,.1),rgba(168,85,247,.03));border:1px solid var(--bdrp);border-left:3px solid var(--pl);border-radius:var(--r);padding:36px 40px;margin-bottom:40px}
+.callout .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--pl);display:block;margin-bottom:12px}
+.callout p{font-size:16px;line-height:1.78;color:var(--off)}
+.callout p strong{color:var(--ps)}
+.callout-gold{border-left-color:var(--gold)}
+.callout-gold .lbl{color:var(--gold)}
+.callout-gold p strong{color:var(--gold)}
+
+/* CARDS */
+.card{background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(168,85,247,.02));border:1px solid var(--bdrp);border-radius:var(--r-lg);padding:36px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:rgba(124,58,237,.45);box-shadow:var(--glow-p)}
+.ct{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;color:var(--pl);text-transform:uppercase;margin-bottom:14px;display:block}
+.card p{font-size:14px;color:var(--mut);line-height:1.7}
+.card p strong{color:var(--wh)}
+
+/* CREDENTIAL CHIPS */
+.cred-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:5px;padding:6px 12px;text-decoration:none;border-bottom:none;transition:background .2s,border-color .2s}
+.chip:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.chip img{height:16px;width:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.7;flex-shrink:0}
+.chip span{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mut);letter-spacing:.07em;white-space:nowrap}
+.chip-green{border-color:rgba(16,185,129,.25);background:rgba(16,185,129,.06)}
+.chip-green span{color:var(--green)}
+.chip-green img{opacity:.85;filter:brightness(0) saturate(100%) invert(63%) sepia(79%) saturate(513%) hue-rotate(113deg) brightness(97%) contrast(86%)}
+.chip-gold{border-color:rgba(245,158,11,.28);background:rgba(245,158,11,.07)}
+.chip-gold span{color:var(--gold)}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+/* BADGE */
+.badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:3px}
+.b-gr{background:rgba(16,185,129,.14);color:var(--green);border:1px solid rgba(16,185,129,.28)}
+.b-go{background:rgba(245,158,11,.12);color:var(--gold);border:1px solid rgba(245,158,11,.28)}
+.b-bl{background:rgba(59,130,246,.12);color:var(--blue);border:1px solid rgba(59,130,246,.28)}
+.b-pu{background:rgba(124,58,237,.14);color:var(--pl);border:1px solid var(--bdrp)}
+.b-mu{background:rgba(156,163,175,.08);color:var(--mut);border:1px solid rgba(156,163,175,.2)}
+
+/* FUND TABLE */
+.tbl{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--bdrp)}
+.tbl-head{background:linear-gradient(135deg,var(--p),var(--pl));display:grid}
+.tbl-head .th{padding:10px 18px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.88);font-weight:700}
+.tr{display:grid;border-bottom:1px solid rgba(55,65,81,.38);transition:background .15s}
+.tr:last-child{border-bottom:none}
+.tr:nth-child(odd){background:var(--bg1)}
+.tr:nth-child(even){background:var(--bg2)}
+.tr:hover{background:rgba(124,58,237,.08)}
+.td{padding:14px 18px;font-size:13px;line-height:1.5;vertical-align:top}
+.td strong{color:var(--wh);display:block;margin-bottom:2px}
+.td span{color:var(--mut);font-size:12px}
+.tbl-total{background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(245,158,11,.03));border-top:2px solid var(--gold);display:grid;padding:20px 0}
+.tbl-total .td strong{color:var(--gold);font-size:15px}
+
+/* PHASE GRID */
+.phase-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border-radius:var(--r-lg);overflow:hidden}
+.ph{background:var(--bg1);padding:36px 26px;position:relative;overflow:hidden;transition:background .2s}
+.ph:hover{background:var(--bg2)}
+.ph-bar{position:absolute;top:0;left:0;right:0;height:3px}
+.ph1 .ph-bar{background:linear-gradient(90deg,var(--gold),#D97706)}
+.ph2 .ph-bar{background:linear-gradient(90deg,var(--p),var(--pl))}
+.ph3 .ph-bar{background:linear-gradient(90deg,var(--green),#059669)}
+.ph4 .ph-bar{background:linear-gradient(90deg,var(--ps),var(--p))}
+.ph-bg{position:absolute;bottom:-12px;right:-6px;font-family:'Bebas Neue',sans-serif;font-size:110px;color:rgba(255,255,255,.025);line-height:1;pointer-events:none;user-select:none}
+.ph-tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+.ph1 .ph-tag{color:var(--gold)}.ph2 .ph-tag{color:var(--pl)}.ph3 .ph-tag{color:var(--green)}.ph4 .ph-tag{color:var(--ps)}
+.ph-name{font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1.1;margin-bottom:6px}
+.ph-time{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mut);margin-bottom:18px;letter-spacing:.08em}
+.ph-list{list-style:none}
+.ph-list li{font-size:13px;color:var(--mut);padding:7px 0;border-bottom:1px solid rgba(255,255,255,.038);display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.ph-list li:last-child{border-bottom:none}
+.ph-list li::before{content:'·';font-size:18px;line-height:1.1;flex-shrink:0}
+.ph-list li strong{color:var(--wh)}
+.ph1 .ph-list li::before{color:var(--gold)}.ph2 .ph-list li::before{color:var(--pl)}.ph3 .ph-list li::before{color:var(--green)}.ph4 .ph-list li::before{color:var(--ps)}
+
+/* SVG DIAGRAM */
+.diag-wrap{background:var(--bg1);border:1px solid var(--bdrp);border-radius:var(--r-lg);padding:48px;overflow:hidden}
+.diag-wrap svg{width:100%;height:auto;display:block}
+
+/* OWNERSHIP BAR */
+.own-bar{height:56px;border-radius:var(--r);overflow:hidden;display:flex;margin:24px 0;box-shadow:0 0 0 1px var(--bdrp)}
+.own-wl{background:linear-gradient(90deg,var(--p),var(--pl));display:flex;align-items:center;padding:0 20px;gap:10px}
+.own-gcu{background:linear-gradient(90deg,rgba(245,158,11,.35),rgba(245,158,11,.2));display:flex;align-items:center;padding:0 20px;gap:10px;flex-shrink:0}
+.own-label{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;white-space:nowrap}
+
+/* PROFILE */
+.profile-split{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:var(--r-lg);overflow:hidden}
+.profile-half{background:var(--bg1);padding:44px 40px;position:relative;overflow:hidden}
+.profile-half:first-child{border-top:3px solid var(--pl)}
+.profile-half:last-child{border-top:3px solid var(--gold)}
+.ph-role{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}
+.profile-half:first-child .ph-role{color:var(--pl)}
+.profile-half:last-child .ph-role{color:var(--gold)}
+.ph-name2{font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1;margin-bottom:6px}
+.ph-title{font-size:14px;color:var(--mut);font-weight:300;margin-bottom:18px}
+.ph-desc{font-size:13px;color:var(--mut);line-height:1.68}
+.ph-desc strong{color:var(--wh)}
+.ph-link{display:inline-block;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--pl);border-bottom:1px solid rgba(168,85,247,.4);padding-bottom:2px;text-decoration:none}
+.ph-link:hover{color:var(--ps);border-color:var(--ps)}
+
+/* KPI STRIP */
+.kpi-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;border-radius:var(--r-lg);overflow:hidden}
+.kpi-item{background:var(--bg1);padding:24px 18px;text-align:center;border-top:2px solid var(--bdrp);transition:background .2s,border-top-color .2s}
+.kpi-item:hover{background:var(--bg2);border-top-color:var(--pl)}
+.kpi-n{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--gold);line-height:1;margin-bottom:6px}
+.kpi-l{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);line-height:1.4}
+
+/* ACTION TABLE */
+.act-head{background:linear-gradient(135deg,var(--p),var(--pl));display:grid;border-radius:var(--r-lg) var(--r-lg) 0 0}
+.act-row{display:grid;border-bottom:1px solid rgba(55,65,81,.38);transition:background .15s}
+.act-row:last-child{border-bottom:none;border-radius:0 0 var(--r-lg) var(--r-lg)}
+.act-row:nth-child(odd){background:var(--bg1)}
+.act-row:nth-child(even){background:var(--bg2)}
+.act-row:hover{background:rgba(124,58,237,.08)}
+.act-row.hot{background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(245,158,11,.02)) !important;border-left:3px solid var(--gold)}
+.act-row.hot .adn{color:var(--gold)}
+.ah{padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.85);font-weight:700}
+.ad{padding:14px 16px;font-size:13px;line-height:1.5}
+.ad strong{color:var(--wh);display:block;margin-bottom:2px}
+.ad span{color:var(--mut);font-size:12px}
+.adn{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--pl);display:flex;align-items:center;justify-content:center;padding:14px 10px}
+
+footer{padding:24px 0;border-top:1px solid rgba(55,65,81,.45);margin-top:16px}
+.fi{max-width:1160px;margin:0 auto;padding:0 64px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.fi span{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mut);letter-spacing:.1em}
+.fi a{color:var(--mut);border-bottom:1px solid rgba(156,163,175,.25)}
+.fi a:hover{color:var(--pl);border-color:var(--pl)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero .container>*{opacity:0;animation:fadeUp .55s ease forwards}
+.hero .container>*:nth-child(1){animation-delay:.08s}
+.hero .container>*:nth-child(2){animation-delay:.18s}
+.hero .container>*:nth-child(3){animation-delay:.30s}
+.hero .container>*:nth-child(4){animation-delay:.44s}
+
+@media(max-width:1024px){.container,.fi{padding-left:32px;padding-right:32px}.nav-inner{padding-left:32px;padding-right:32px}}
+@media(max-width:768px){.g2,.g3,.g4,.phase-grid,.profile-split{grid-template-columns:1fr}.stat-bar,.kpi-strip{grid-template-columns:1fr 1fr}.container,.fi,.nav-inner{padding-left:20px;padding-right:20px}}
+</style>
+</head>
+<body>
+<script>
+(function() {
+  var PASSWORD = "GCUxWLxSupercomputer";
+  var SESSION_KEY = "wl_hub_auth";
+  if (sessionStorage.getItem(SESSION_KEY) === "1") return;
+  document.documentElement.style.overflow = "hidden";
+  var overlay = document.createElement("div");
+  overlay.id = "wl-gate";
+  overlay.innerHTML = `<div style="position:fixed;inset:0;background:#0B0014;z-index:99999;display:flex;align-items:center;justify-content:center;font-family:sans-serif"><div style="position:absolute;inset:0;background-image:linear-gradient(rgba(124,58,237,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,.05) 1px,transparent 1px);background-size:68px 68px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent);-webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent);pointer-events:none"></div><div style="position:absolute;width:900px;height:600px;background:radial-gradient(ellipse,rgba(124,58,237,.18) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none"></div><div style="position:relative;z-index:1;text-align:center;width:100%;max-width:440px;padding:0 24px"><div style="font-family:JetBrains Mono,monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#A855F7;margin-bottom:20px">WayLucid × GCU · Confidential</div><div style="font-family:Bebas Neue,sans-serif;font-size:clamp(42px,8vw,72px);line-height:.92;letter-spacing:.025em;color:#fff;margin-bottom:8px">Grand Canyon<br>Gaming + AI Hub</div><div style="font-family:Georgia,serif;font-style:italic;font-size:18px;color:#A855F7;margin-bottom:40px">Private Briefing Document</div><div style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.25);border-radius:8px;padding:32px"><div style="font-family:JetBrains Mono,monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#9CA3AF;margin-bottom:14px">Enter Access Code</div><input id="wl-pw" type="password" placeholder="Access code" autocomplete="off" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(124,58,237,.3);border-radius:6px;padding:14px 18px;font-family:JetBrains Mono,monospace;font-size:14px;color:#fff;outline:none;box-sizing:border-box;letter-spacing:.08em;transition:border-color .15s"><div id="wl-err" style="font-family:JetBrains Mono,monospace;font-size:10px;color:#EF4444;letter-spacing:.1em;margin-top:10px;height:16px;text-transform:uppercase"></div><button id="wl-btn" style="width:100%;margin-top:8px;background:linear-gradient(135deg,#7C3AED,#A855F7);border:none;border-radius:6px;padding:14px;font-family:DM Sans,sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;cursor:pointer">Unlock</button></div><div style="font-family:JetBrains Mono,monospace;font-size:9px;color:rgba(156,163,175,.4);letter-spacing:.1em;margin-top:20px">WAYLUCID INC. · PHOENIX AZ · MARCH 2026</div></div></div>`;
+  function tryUnlock() {
+    var v = document.getElementById("wl-pw").value;
+    if (v === PASSWORD) {
+      sessionStorage.setItem(SESSION_KEY, "1");
+      document.documentElement.style.overflow = "";
+      document.getElementById("wl-gate").remove();
+    } else {
+      var e = document.getElementById("wl-err"), i = document.getElementById("wl-pw");
+      e.textContent = "Incorrect access code";
+      i.style.borderColor = "#EF4444";
+      i.value = "";
+      setTimeout(function(){ e.textContent=""; i.style.borderColor="rgba(124,58,237,.3)"; }, 2200);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function() {
+    document.body.appendChild(overlay);
+    document.getElementById("wl-btn").addEventListener("click", tryUnlock);
+    document.getElementById("wl-pw").addEventListener("keydown", function(e){ if(e.key==="Enter") tryUnlock(); });
+    document.getElementById("wl-pw").addEventListener("focus", function(){ this.style.borderColor="rgba(168,85,247,.6)"; });
+    document.getElementById("wl-pw").addEventListener("blur", function(){ this.style.borderColor="rgba(124,58,237,.3)"; });
+    setTimeout(function(){ document.getElementById("wl-pw").focus(); }, 80);
+  });
+})();
+</script>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="https://app.waylucid.com" class="nav-logo clean" target="_blank">GC GAMING + AI HUB</a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#opportunity">Opportunity</a>
+      <a href="#structure">Structure</a>
+      <a href="#capital">Capital</a>
+      <a href="#phases">Phases</a>
+      <a href="#team">Team</a>
+      <a href="#actions">Next Steps</a>
+    </div>
+    <div class="nav-badge">PARTNERSHIP BRIEF · MARCH 2026</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="eyebrow">
+      <div class="eline"></div>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--ps);text-transform:uppercase">Grand Canyon Gaming + AI Hub · WayLucid × GCU · Full Partnership Brief</span>
+      <div class="eline"></div>
+    </div>
+    <h1 class="hero-h1">Arizona's First<br><em>AI Gaming Hub.</em></h1>
+    <p class="hero-sub">
+      <a href="https://app.waylucid.com" target="_blank">WayLucid</a> brings AI infrastructure, operating expertise, and active incubation of student ventures.
+      <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank">GCU Canyon Ventures</a>
+      brings 25,000 students and institutional credibility. Together — the first AI-native gaming and incubation hub in Arizona. <strong>Every input is in place. No budget required from GCU. The only thing standing between this existing and not existing is a signed agreement.</strong>
+    </p>
+    <div class="stat-bar">
+      <div class="sbi"><div class="sbi-n g">$500K+</div><div class="sbi-l">Addressable Capital Stack</div></div>
+      <div class="sbi"><div class="sbi-n p"><span class="dot"></span>NVIDIA</div><div class="sbi-l"><a href="https://www.nvidia.com/en-us/startups/" target="_blank" style="color:var(--mut);border-bottom:none">Inception · Active ✓</a></div></div>
+      <div class="sbi"><div class="sbi-n p"><span class="dot"></span>AWS</div><div class="sbi-l"><a href="https://aws.amazon.com/activate/" target="_blank" style="color:var(--mut);border-bottom:none">Activate · Active ✓</a></div></div>
+      <div class="sbi"><div class="sbi-n gr">WARM</div><div class="sbi-l">City PHX + ACA Interest</div></div>
+      <div class="sbi"><div class="sbi-n p">100%</div><div class="sbi-l">WayLucid Owns Hardware + IP</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <div class="sh">
+      <span class="lbl">The Opportunity</span>
+      <h2>Arizona's First.<br><em>Full Stop.</em></h2>
+      <p>No Arizona university runs an AI-native gaming hub. GCU has 25,000 students, an existing incubation framework through <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank">Canyon Ventures</a>, and physical space already allocated. WayLucid has the hardware, the software stack, and the operator credentials. This is not a concept — it is ready to build.</p>
+    </div>
+
+    <div class="g3">
+      <div class="card">
+        <span class="ct">The Market Signal</span>
+        <p><strong>Hapiko raised $7M in November 2025</strong> from <a href="https://www.maveronfund.com/" target="_blank">Maveron</a> and <a href="https://www.serenaventures.com/" target="_blank">Serena Ventures</a> for a voice-activated AI sticker printer for kids — a 3.75-inch cube at $99. If a children's sticker box raises $7M, the value of AI-powered game development infrastructure at a 25,000-student university is exponentially larger. The capital is there. The question is who builds the thing worth funding.</p>
+      </div>
+      <div class="card">
+        <span class="ct">The AI Benchmark</span>
+        <p><strong>StarCraft II is the official benchmark</strong> used by <a href="https://deepmind.google/research/breakthroughs/alphastar/" target="_blank">DeepMind</a>, <a href="https://openai.com/research/openai-five" target="_blank">OpenAI</a>, and every frontier AI lab to evaluate multi-agent intelligence. A video game is how we measure the most advanced AI systems on earth. Game development and AI development are not adjacent skills — they are the same skill. Grand Canyon Gaming + AI Hub produces AI-native talent through the medium that best develops it.</p>
+      </div>
+      <div class="card">
+        <span class="ct">The Arizona Gap</span>
+        <p>Zero Arizona universities have an AI-focused gaming and incubation hub. <a href="https://www.asu.edu" target="_blank">ASU</a> has scale. <a href="https://www.nau.edu" target="_blank">NAU</a> has reach. GCU has <strong>the fastest-growing private university footprint in the country over 15 consecutive years</strong> — and Grand Canyon Gaming + AI Hub plants the flag before anyone else moves. <strong>First-mover advantage in a market this size does not get a second window. The university that builds this first owns the AI talent narrative in Arizona for a decade. That university is GCU — if the agreement gets signed.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRUCTURE -->
+<section id="structure">
+  <div class="container">
+    <div class="sh">
+      <span class="lbl">Partnership Structure</span>
+      <h2>What Each Party <em>Brings.</em></h2>
+      <p>WayLucid owns and operates the technology — and acts as the active operating brain behind every student venture in the hub. GCU provides the institutional home, the student pipeline, and the nonprofit umbrella. <strong>The value WayLucid contributes — hardware, AI tooling, incubation, advisory, and force multiplication — is the reason we retain operating revenue.</strong> GCU gets something more valuable than a percentage: it gets a real operator embedded in its ecosystem, compounding the output of its students.</p>
+    </div>
+
+    <div class="callout callout-gold">
+      <span class="lbl lbl-g">The Core Agreement</span>
+      <p>WayLucid installs and owns 100% of the hardware and all IP inside Grand Canyon Gaming + AI Hub. GCU provides physical space within <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank">Canyon Ventures</a>, institutional access, and pipeline to 25,000+ students. WayLucid may remove hardware with 30-day written notice. The hub operates under GCU's <strong>501(c)(3) status</strong> — making all sponsor contributions tax-deductible. <strong>WayLucid retains all operating revenue in exchange for bringing the hardware, software stack, operator expertise, and — critically — active incubation and advisory support for student-led startups, games, and tech projects coming out of GCU.</strong> No revenue split. Clean. GCU gets a world-class AI operator embedded in its ecosystem.</p>
+    </div>
+
+    <!-- Value Exchange -->
+    <div style="margin-bottom:32px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--pl);letter-spacing:.12em">WAYLUCID BRINGS</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:.12em">GCU BRINGS</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:var(--r-lg);overflow:hidden">
+        <div style="background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(124,58,237,.05));border:1px solid var(--bdrp);border-top:3px solid var(--pl);padding:24px 28px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--pl);margin-bottom:14px">Hardware · Software · Incubation · Advisory · Ops</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;margin-bottom:4px">100% Hardware + IP</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;margin-bottom:4px">AI Force Multiplication</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;margin-bottom:4px">Active Startup Incubation</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;margin-bottom:4px">All Operating Revenue</div>
+          <div style="font-size:12px;color:var(--mut);margin-top:10px;line-height:1.5">WayLucid is not a landlord renting GPU time. We actively advise, incubate, and force-multiply student-led startups, games, and tech coming out of GCU — compressing what takes a traditional team months into days. That's the real value of having an AI-native operator embedded in your ecosystem.</div>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(245,158,11,.03));border:1px solid rgba(245,158,11,.25);border-top:3px solid var(--gold);padding:24px 28px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Space · Pipeline · Credibility · Network</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;margin-bottom:4px">Physical Space</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;margin-bottom:4px">25,000+ Students</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;margin-bottom:4px">501(c)(3) Umbrella</div>
+          <div style="font-size:12px;color:var(--mut);margin-top:10px;line-height:1.5">GCU provides what WayLucid cannot build alone — a university home, student pipeline, Canyon Angels investor access, and the nonprofit structure that makes grant funding and tax-deductible sponsorships possible. In return, GCU gets an AI-native operator actively incubating and advising its students. <strong style="color:var(--wh)">That compounds in ways a revenue percentage never could.</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <span class="ct" style="color:var(--pl)">WayLucid Contributes</span>
+          <ul style="list-style:none;margin-top:4px">
+            <li style="font-size:13px;color:var(--mut);padding:9px 0;border-bottom:1px solid rgba(55,65,81,.38);display:flex;gap:10px"><span style="color:var(--pl)">→</span> Phase 1 hardware: 2× RTX 5090 + A100 80GB + Threadripper Pro (~$29,500 capex)</li>
+            <li style="font-size:13px;color:var(--mut);padding:9px 0;border-bottom:1px solid rgba(55,65,81,.38);display:flex;gap:10px"><span style="color:var(--pl)">→</span> <a href="https://app.waylucid.com" target="_blank">LucidCORE CRM</a> — full hub operations, studio tracking, analytics</li>
+            <li style="font-size:13px;color:var(--mut);padding:9px 0;border-bottom:1px solid rgba(55,65,81,.38);display:flex;gap:10px"><span style="color:var(--pl)">→</span> AI inference stack, NPC generation, voice synthesis, real-time tooling</li>
+            <li style="font-size:13px;color:var(--mut);padding:9px 0;border-bottom:1px solid rgba(55,65,81,.38);display:flex;gap:10px"><span style="color:var(--pl)">→</span> <strong style="color:var(--wh)">Active incubation of student-led startups, games, and tech projects</strong></li>
+            <li style="font-size:13px;color:var(--mut);padding:9px 0;border-bottom:1px solid rgba(55,65,81,.38);display:flex;gap:10px"><span style="color:var(--pl)">→</span> <strong style="color:var(--wh)">Advisory and force multiplication</strong> — compressing months of work into days for student teams</li>
+            <li style="font-size:13px;color:var(--mut);padding:9px 0;border-bottom:1px solid rgba(55,65,81,.38);display:flex;gap:10px"><span style="color:var(--pl)">→</span> Sponsor development + grant application management</li>
+            <li style="font-size:13px;color:var(--mut);padding:9px 0;display:flex;gap:10px"><span style="color:var(--pl)">→</span> Program architecture and studio incubation methodology</li>
+          </ul>
+        </div>
+        <div class="cred-row">
+          <a href="https://www.nvidia.com/en-us/startups/" target="_blank" class="chip chip-green clean">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg" alt="NVIDIA" onerror="this.style.display='none'">
+            <span>Inception Member ✓</span>
+          </a>
+          <a href="https://aws.amazon.com/activate/" target="_blank" class="chip chip-green clean">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS" onerror="this.style.display='none'">
+            <span>Activate Member ✓</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <span class="ct" style="color:var(--gold)">GCU Contributes</span>
+          <ul style="list-style:none;margin-top:4px">
+            <li style="font-size:13px;color:var(--mut);padding:9px 0;border-bottom:1px solid rgba(55,65,81,.38);display:flex;gap:10px"><span style="color:var(--gold)">→</span> Physical space within <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank">Canyon Ventures</a></li>
+            <li style="font-size:13px;color:var(--mut);padding:9px 0;border-bottom:1px solid rgba(55,65,81,.38);display:flex;gap:10px"><span style="color:var(--gold)">→</span> 25,000+ student pipeline across CS, game design, digital arts, business</li>
+            <li style="font-size:13px;color:var(--mut);padding:9px 0;border-bottom:1px solid rgba(55,65,81,.38);display:flex;gap:10px"><span style="color:var(--gold)">→</span> 501(c)(3) nonprofit status — all sponsor contributions become tax-deductible</li>
+            <li style="font-size:13px;color:var(--mut);padding:9px 0;border-bottom:1px solid rgba(55,65,81,.38);display:flex;gap:10px"><span style="color:var(--gold)">→</span> <a href="https://www.gcu.edu/college-of-business/canyon-ventures#canyon-angels" target="_blank">Canyon Angels</a> investor network introductions for top studio cohorts</li>
+            <li style="font-size:13px;color:var(--mut);padding:9px 0;display:flex;gap:10px"><span style="color:var(--gold)">→</span> <strong style="color:var(--wh)">Zero budget required from GCU</strong> — hub self-funds through incubation profits and sponsors</li>
+          </ul>
+        </div>
+        <div class="cred-row">
+          <a href="https://www.gcu.edu" target="_blank" class="chip chip-gold clean">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/GCU_logo.svg/200px-GCU_logo.svg.png" alt="GCU" onerror="this.style.display='none'">
+            <span>25K+ Students</span>
+          </a>
+          <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank" class="chip chip-gold clean">
+            <span>Canyon Ventures ✓</span>
+          </a>
+          <a href="https://www.gcu.edu/college-of-business/canyon-ventures#canyon-angels" target="_blank" class="chip chip-gold clean">
+            <span>Canyon Angels ✓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- INCUBATION VALUE BLOCK -->
+    <div style="background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(168,85,247,.03));border:1px solid var(--bdrp);border-top:3px solid var(--pl);border-radius:var(--r-lg);padding:44px 48px;margin-top:8px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--pl);display:block;margin-bottom:14px">The Real Value Exchange for GCU</span>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.5vw,42px);line-height:1.05;margin-bottom:18px">WayLucid Doesn't Just Run the Hub.<br><span style="color:var(--pl)">It Incubates What Comes Out of It.</span></div>
+      <p style="font-size:15px;color:var(--mut);line-height:1.78;max-width:780px;margin-bottom:28px">GCU gets something more valuable than a revenue percentage. <strong style="color:var(--wh)">It gets an AI-native operator actively embedded in its student ecosystem</strong> — advising startups, force-multiplying teams, and compressing what would take a traditional cohort six months into weeks. Students building a game, a tech product, or a startup inside Grand Canyon Gaming + AI Hub don't just get GPU access. They get WayLucid's full operational expertise and AI stack behind them.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:var(--r-md);overflow:hidden">
+        <div style="background:var(--bg2);padding:22px 24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--pl);margin-bottom:10px">Startup Incubation</div>
+          <div style="font-size:13px;color:var(--mut);line-height:1.65">Student-led startups get <strong style="color:var(--wh)">structured advisory sessions</strong>, product validation, and AI-accelerated development — the same rigor applied to WayLucid's own portfolio. Ideas that would stall get unstuck fast.</div>
+        </div>
+        <div style="background:var(--bg1);padding:22px 24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--pl);margin-bottom:10px">Force Multiplication</div>
+          <div style="font-size:13px;color:var(--mut);line-height:1.65">A student team with WayLucid's AI stack and guidance behind them produces at <strong style="color:var(--wh)">18–36× the velocity</strong> of a team without it. Grand Canyon Gaming + AI Hub students ship. That's the differentiator that gets GCU press, not just GCU space.</div>
+        </div>
+        <div style="background:var(--bg2);padding:22px 24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--pl);margin-bottom:10px">Canyon Angels Pipeline</div>
+          <div style="font-size:13px;color:var(--mut);line-height:1.65">WayLucid actively prepares student ventures for <a href="https://www.gcu.edu/college-of-business/canyon-ventures#canyon-angels" target="_blank" style="color:var(--mut)">Canyon Angels</a> introductions — pitch-ready, product-proven, and investor-legible. The first funded Grand Canyon Gaming + AI Hub alumni is a GCU headline. <strong style="color:var(--wh)">That's what GCU actually wants.</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPITAL STACK -->
+<section id="capital">
+  <div class="container">
+    <div class="sh">
+      <span class="lbl">Capital Stack</span>
+      <h2>The <em>Real</em> Funding Map</h2>
+      <p>GCU brings zero budget to this deal — and that's the point. WayLucid self-funds the hub through incubation revenue and sponsors. The capital stack below is what gets activated with nothing more than GCU's institutional credibility and space. That credibility alone unlocks hundreds of thousands in grants and sponsorships.</p>
+    </div>
+
+    <div class="tbl" style="margin-bottom:16px">
+      <div class="tbl-head" style="grid-template-columns:2fr .85fr 1fr 1.9fr">
+        <div class="th">Source</div>
+        <div class="th">Status</div>
+        <div class="th">Est. Value</div>
+        <div class="th">Notes</div>
+      </div>
+      <div class="tr" style="grid-template-columns:2fr .85fr 1fr 1.9fr">
+        <div class="td"><strong><a href="https://www.nvidia.com/en-us/startups/" target="_blank">NVIDIA Inception Program</a></strong><span>WayLucid is an active member</span></div>
+        <div class="td"><span class="badge b-gr">ACTIVE ✓</span></div>
+        <div class="td"><strong>$25K–$100K+</strong><span>Hardware grants + credits</span></div>
+        <div class="td"><span>File hardware program application immediately. Inception + educational deployment = accelerated approval.</span></div>
+      </div>
+      <div class="tr" style="grid-template-columns:2fr .85fr 1fr 1.9fr">
+        <div class="td"><strong><a href="https://aws.amazon.com/activate/" target="_blank">AWS Activate</a></strong><span>WayLucid is enrolled and active</span></div>
+        <div class="td"><span class="badge b-gr">ACTIVE ✓</span></div>
+        <div class="td"><strong>Up to $100K</strong><span>Cloud infrastructure credits</span></div>
+        <div class="td"><span>Activate for hub model hosting, CI/CD, student studio cloud pipelines. Zero cash outlay.</span></div>
+      </div>
+      <div class="tr" style="grid-template-columns:2fr .85fr 1fr 1.9fr">
+        <div class="td"><strong>GCU — Space + Institutional Access</strong><span>The only ask. No budget required.</span></div>
+        <div class="td"><span class="badge b-go">THE ASK</span></div>
+        <div class="td"><strong>$0 from GCU</strong><span>Space + pipeline only</span></div>
+        <div class="td"><span>GCU provides the institutional home, 501(c)(3) umbrella, and 25K student pipeline. <strong>That's it. No check required.</strong> Hub self-funds through incubation profits and sponsor revenue.</span></div>
+      </div>
+      <div class="tr" style="grid-template-columns:2fr .85fr 1fr 1.9fr">
+        <div class="td"><strong><a href="https://www.azcommerce.com/" target="_blank">Arizona Commerce Authority</a></strong><span>Interest confirmed</span></div>
+        <div class="td"><span class="badge b-go">WARM</span></div>
+        <div class="td"><strong>$50K–$250K</strong><span>Innovation + workforce dev</span></div>
+        <div class="td"><span>ACA funds tech job creation. Grand Canyon Gaming + AI Hub creates both AI talent and jobs. Needs GCU anchor to qualify.</span></div>
+      </div>
+      <div class="tr" style="grid-template-columns:2fr .85fr 1fr 1.9fr">
+        <div class="td"><strong><a href="https://www.phoenix.gov/econdev" target="_blank">City of Phoenix</a></strong><span>Interest confirmed</span></div>
+        <div class="td"><span class="badge b-go">WARM</span></div>
+        <div class="td"><strong>$25K–$100K</strong><span>Opportunity Zone + econ dev</span></div>
+        <div class="td"><span>West Phoenix location is in an Opportunity Zone. Tech workforce development is a funded priority.</span></div>
+      </div>
+      <div class="tr" style="grid-template-columns:2fr .85fr 1fr 1.9fr">
+        <div class="td"><strong><a href="https://www.unrealengine.com/en-US/megagrants" target="_blank">Epic MegaGrants</a></strong><span>No equity. No strings.</span></div>
+        <div class="td"><span class="badge b-bl">APPLY NOW</span></div>
+        <div class="td"><strong>$5K–$500K</strong></div>
+        <div class="td"><span>Epic prioritizes AI-native educational institutions. Rolling applications — first-mover advantage is real.</span></div>
+      </div>
+      <div class="tr" style="grid-template-columns:2fr .85fr 1fr 1.9fr">
+        <div class="td"><strong><a href="https://unity.com/humanity" target="_blank">Unity for Humanity</a></strong><span>Education + social impact</span></div>
+        <div class="td"><span class="badge b-bl">APPLY NOW</span></div>
+        <div class="td"><strong>Up to $100K</strong><span>+ Unity Pro licenses</span></div>
+        <div class="td"><span>Community impact angle through GCU's nonprofit status. West Phoenix underserved community is a strong narrative.</span></div>
+      </div>
+      <div class="tr" style="grid-template-columns:2fr .85fr 1fr 1.9fr">
+        <div class="td"><strong><a href="https://www.intel.com/content/www/us/en/developer/tools/devcloud/overview.html" target="_blank">Intel Liftoff / Developer Program</a></strong><span>AI PC branding + hardware</span></div>
+        <div class="td"><span class="badge b-bl">APPLY</span></div>
+        <div class="td"><strong>$10K–$20K + HW</strong></div>
+        <div class="td"><span>AI PC naming rights + student ambassador program. Good lab branding value exchange.</span></div>
+      </div>
+      <div class="tr" style="grid-template-columns:2fr .85fr 1fr 1.9fr">
+        <div class="td"><strong>Founding Sponsor Cohort</strong><span>Cosics + 2–4 additional partners</span></div>
+        <div class="td"><span class="badge b-pu">IN MOTION</span></div>
+        <div class="td"><strong>$7.5K–$50K/yr each</strong></div>
+        <div class="td"><span>Cosics meeting confirmed. Founding cohort closes when GCU deal signs — time pressure is genuine and structural.</span></div>
+      </div>
+      <div class="tr" style="grid-template-columns:2fr .85fr 1fr 1.9fr">
+        <div class="td"><strong><a href="https://startup.google.com/" target="_blank">Google for Startups</a></strong><span>GCP credits + startup program</span></div>
+        <div class="td"><span class="badge b-mu">PIPELINE</span></div>
+        <div class="td"><strong>$20K–$200K</strong><span>GCP credits</span></div>
+        <div class="td"><span>Stronger application post-GCU agreement. Submit after MOU is signed.</span></div>
+      </div>
+      <div class="tbl-total" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="td"><strong>$500K+ Total Addressable</strong><span>Full Year 1 capital stack</span></div>
+        <div class="td"><strong style="color:var(--pl)">$125K+ Already Active</strong><span>NVIDIA Inception + AWS Activate</span></div>
+        <div class="td"><strong style="color:var(--green)">$175K+ Warm Pipeline</strong><span>PHX + ACA + GCU + Cosics</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASES -->
+<section id="phases">
+  <div class="container">
+    <div class="sh">
+      <span class="lbl">Execution Roadmap</span>
+      <h2>Four Phases. <em>One Flywheel.</em></h2>
+      <p>Each phase gates the next. No phase requires the previous one to be perfect — enough forward motion triggers the next unlock. The flywheel compounds without constant outbound effort once it is running.</p>
+    </div>
+
+    <div class="phase-grid">
+      <div class="ph ph1">
+        <div class="ph-bar"></div>
+        <div class="ph-bg">1</div>
+        <div class="ph-tag">Weeks 1–4 · Now</div>
+        <div class="ph-name">Plant the Flag</div>
+        <div class="ph-time">Signal · Anchor · Formalize</div>
+        <ul class="ph-list">
+          <li>Operating agreement signed — WL owns 100% hardware + IP</li>
+          <li>Zero budget ask to GCU — space + pipeline is the entire ask</li>
+          <li>A100 pricing locked on secondary market</li>
+          <li><a href="https://www.nvidia.com/en-us/startups/" target="_blank" style="color:var(--mut)">NVIDIA Inception</a> hardware program filed</li>
+          <li><a href="https://aws.amazon.com/activate/" target="_blank" style="color:var(--mut)">AWS Activate</a> credits deployed for hub infra</li>
+          <li><a href="https://www.azcommerce.com/" target="_blank" style="color:var(--mut)">ACA</a> + <a href="https://www.phoenix.gov/econdev" target="_blank" style="color:var(--mut)">City of PHX</a> intros scheduled</li>
+          <li><strong>Cosics founding sponsor meeting closed</strong></li>
+        </ul>
+      </div>
+      <div class="ph ph2">
+        <div class="ph-bar"></div>
+        <div class="ph-bg">2</div>
+        <div class="ph-tag">Month 1–2 · Foundation</div>
+        <div class="ph-name">Build the Well</div>
+        <div class="ph-time">Hardware in · First studios in</div>
+        <ul class="ph-list">
+          <li>Phase 1 hardware build complete (~$29,500 WL capex)</li>
+          <li>5 founding student studios recruited from GCU CS + Arts</li>
+          <li><a href="https://app.waylucid.com" target="_blank" style="color:var(--mut)">LucidCORE CRM</a> deployed for hub operations</li>
+          <li><a href="https://www.unrealengine.com/en-US/megagrants" target="_blank" style="color:var(--mut)">Epic MegaGrants</a> + <a href="https://unity.com/humanity" target="_blank" style="color:var(--mut)">Unity for Humanity</a> submitted</li>
+          <li>2 additional founding sponsors closed</li>
+          <li><a href="https://www.gcu.edu/college-of-business/canyon-ventures#canyon-angels" target="_blank" style="color:var(--mut)">Canyon Angels</a> investor intro for top studios</li>
+        </ul>
+      </div>
+      <div class="ph ph3">
+        <div class="ph-bar"></div>
+        <div class="ph-bg">3</div>
+        <div class="ph-tag">Month 3 · Ignition</div>
+        <div class="ph-name">Light the Fuse</div>
+        <div class="ph-time">Public launch · Gravity activates</div>
+        <ul class="ph-list">
+          <li>Inaugural Grand Canyon Gaming + AI Hub Game Jam — public event, press</li>
+          <li>First Foundry Partner sponsor on-site and branded</li>
+          <li>NVIDIA AI Studio lab branding live</li>
+          <li>First student game demo day — media presence</li>
+          <li><a href="https://www.phoenix.gov/econdev" target="_blank" style="color:var(--mut)">City of PHX</a> Opportunity Zone press activation</li>
+          <li>Phase 2 hardware funded from sponsor revenue</li>
+        </ul>
+      </div>
+      <div class="ph ph4">
+        <div class="ph-bar"></div>
+        <div class="ph-bg">4</div>
+        <div class="ph-tag">Month 4–12 · Flywheel</div>
+        <div class="ph-name">Compound</div>
+        <div class="ph-time">Revenue · Gravity · Scale</div>
+        <ul class="ph-list">
+          <li>20–25 resident studios at full compute access revenue</li>
+          <li>First games published to <a href="https://store.steampowered.com" target="_blank" style="color:var(--mut)">Steam</a> / App Store</li>
+          <li>National press: first AZ AI gaming hub story</li>
+          <li>Sponsor renewal + tier upgrade cycle</li>
+          <li>ASU partnership conversation opens naturally</li>
+          <li><strong>WayLucid hub revenue: $80–120K/yr at scale</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="sh">
+      <span class="lbl">The Operating Team</span>
+      <h2>Who Builds <em>This.</em></h2>
+      <p>Two principals. Connor brings the institutional framework. Brenden brings the AI expertise and operator track record. Neither can do this alone — together it is the combination that makes this deal close.</p>
+    </div>
+
+    <div class="profile-split">
+      <div class="profile-half">
+        <div class="ph-role">WayLucid Inc. · Operator + Builder</div>
+        <div class="ph-name2">BRENDEN DEARIE</div>
+        <div class="ph-title">Founder, <a href="https://app.waylucid.com" target="_blank">WayLucid Inc.</a> · Phoenix, AZ</div>
+        <div class="cred-row" style="margin-bottom:18px">
+          <a href="https://www.pwc.com" target="_blank" class="chip clean">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/PricewaterhouseCoopers_Logo.svg/200px-PricewaterhouseCoopers_Logo.svg.png" alt="PwC" onerror="this.style.display='none'">
+            <span>PwC</span>
+          </a>
+          <a href="https://www.gamestop.com" target="_blank" class="chip clean"><span>GameStop</span></a>
+          <a href="https://www.berkshirehathaway.com" target="_blank" class="chip clean">
+            <span>Berkshire Hathaway</span>
+          </a>
+          <a href="https://www.nvidia.com/en-us/startups/" target="_blank" class="chip chip-green clean">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg" alt="NVIDIA" onerror="this.style.display='none'">
+            <span>Inception ✓</span>
+          </a>
+          <a href="https://aws.amazon.com/activate/" target="_blank" class="chip chip-green clean">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS" onerror="this.style.display='none'">
+            <span>Activate ✓</span>
+          </a>
+        </div>
+        <div class="ph-desc">Solo AI-native developer producing <strong>18–36× traditional output velocity</strong>. Built 30,000+ lines of production code across WayLucid's product suite. Background spans <a href="https://www.pwc.com" target="_blank">PwC</a>, <a href="https://www.gamestop.com" target="_blank">GameStop</a>, <a href="https://www.berkshirehathaway.com" target="_blank">Berkshire Hathaway</a>, and City Government contracts. The hardware, the program architecture, the AI tooling — all built and maintained by one operator who ships. <strong>Not a researcher. A builder.</strong></div>
+        <a href="https://wl-madhacker.github.io/beacon-dashboard/" target="_blank" class="ph-link">View Trajectory Dashboard →</a>
+      </div>
+      <div class="profile-half">
+        <div class="ph-role">GCU Canyon Ventures · Institutional Partner</div>
+        <div class="ph-name2">CONNOR</div>
+        <div class="ph-title">Director, <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank">Canyon Ventures · GCU</a></div>
+        <div class="cred-row" style="margin-bottom:18px">
+          <a href="https://www.gcu.edu" target="_blank" class="chip chip-gold clean"><span>GCU 25K Students</span></a>
+          <a href="https://www.gcu.edu/college-of-business/canyon-ventures#canyon-angels" target="_blank" class="chip chip-gold clean"><span>Canyon Angels</span></a>
+          <span class="chip chip-gold" style="cursor:default"><span>501(c)(3)</span></span>
+        </div>
+        <div class="ph-desc"><a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank">Canyon Ventures</a> director at Grand Canyon University — <strong>the fastest-growing private university in the country for 15 consecutive years</strong>. Connor brings the institutional relationships, student pipeline, and platform that turns Grand Canyon Gaming + AI Hub from a private AI lab into a campus-anchored movement. Already in active conversation and aligned on timing. <strong>No budget ask. No bureaucratic hurdles. Space, students, and a signed agreement.</strong></div>
+        <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank" class="ph-link">Canyon Ventures →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRAVITY DIAGRAM -->
+<section>
+  <div class="container">
+    <div class="sh">
+      <span class="lbl">The Gravity Model</span>
+      <h2>Build It. <em>They Come.</em></h2>
+      <p>Every element added increases the mass of the gravity well. More mass means more inbound — sponsors, students, press, grants — without requiring constant outbound effort. The flywheel compounds.</p>
+    </div>
+    <div class="diag-wrap">
+      <svg viewBox="0 0 860 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="cg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#A855F7"/>
+            <stop offset="100%" stop-color="#5B21B6"/>
+          </radialGradient>
+          <radialGradient id="bg-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#7C3AED" stop-opacity=".14"/>
+            <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="430" cy="210" rx="310" ry="195" fill="url(#bg-glow)"/>
+        <circle cx="430" cy="210" r="105" fill="none" stroke="rgba(124,58,237,.2)" stroke-dasharray="5 7"/>
+        <circle cx="430" cy="210" r="188" fill="none" stroke="rgba(124,58,237,.12)" stroke-dasharray="3 9"/>
+        <!-- spokes -->
+        <line x1="430" y1="210" x2="430" y2="105" stroke="rgba(124,58,237,.15)" stroke-width="1"/>
+        <line x1="430" y1="210" x2="535" y2="210" stroke="rgba(124,58,237,.15)" stroke-width="1"/>
+        <line x1="430" y1="210" x2="430" y2="315" stroke="rgba(124,58,237,.15)" stroke-width="1"/>
+        <line x1="430" y1="210" x2="325" y2="210" stroke="rgba(124,58,237,.15)" stroke-width="1"/>
+        <line x1="430" y1="210" x2="275" y2="68" stroke="rgba(124,58,237,.1)" stroke-width="1"/>
+        <line x1="430" y1="210" x2="585" y2="68" stroke="rgba(124,58,237,.1)" stroke-width="1"/>
+        <line x1="430" y1="210" x2="598" y2="332" stroke="rgba(124,58,237,.1)" stroke-width="1"/>
+        <line x1="430" y1="210" x2="262" y2="332" stroke="rgba(124,58,237,.1)" stroke-width="1"/>
+        <!-- Core -->
+        <circle cx="430" cy="210" r="68" fill="url(#cg)" filter="drop-shadow(0 0 28px rgba(124,58,237,.6))"/>
+        <text x="430" y="204" font-family="'Bebas Neue',sans-serif" font-size="18" fill="white" text-anchor="middle">CANYON</text>
+        <text x="430" y="221" font-family="'Bebas Neue',sans-serif" font-size="18" fill="white" text-anchor="middle">FORGE</text>
+        <text x="430" y="235" font-family="'JetBrains Mono',monospace" font-size="7" fill="rgba(255,255,255,.5)" text-anchor="middle" letter-spacing="2">GRAVITY WELL</text>
+        <!-- Inner ring: gold nodes -->
+        <rect x="370" y="72" width="120" height="34" rx="4" fill="rgba(245,158,11,.07)" stroke="rgba(245,158,11,.4)" stroke-width="1"/>
+        <text x="430" y="86" font-family="'JetBrains Mono',monospace" font-size="10" fill="#F59E0B" text-anchor="middle">AI Compute</text>
+        <text x="430" y="99" font-family="'JetBrains Mono',monospace" font-size="10" fill="#F59E0B" text-anchor="middle">Cluster</text>
+        <rect x="545" y="193" width="120" height="34" rx="4" fill="rgba(245,158,11,.07)" stroke="rgba(245,158,11,.4)" stroke-width="1"/>
+        <text x="605" y="207" font-family="'JetBrains Mono',monospace" font-size="10" fill="#F59E0B" text-anchor="middle">GCU · 25K</text>
+        <text x="605" y="220" font-family="'JetBrains Mono',monospace" font-size="10" fill="#F59E0B" text-anchor="middle">Students</text>
+        <rect x="356" y="303" width="148" height="34" rx="4" fill="rgba(245,158,11,.07)" stroke="rgba(245,158,11,.4)" stroke-width="1"/>
+        <text x="430" y="317" font-family="'JetBrains Mono',monospace" font-size="10" fill="#F59E0B" text-anchor="middle">Canyon Ventures</text>
+        <text x="430" y="330" font-family="'JetBrains Mono',monospace" font-size="10" fill="#F59E0B" text-anchor="middle">Framework</text>
+        <rect x="195" y="193" width="120" height="34" rx="4" fill="rgba(245,158,11,.07)" stroke="rgba(245,158,11,.4)" stroke-width="1"/>
+        <text x="255" y="207" font-family="'JetBrains Mono',monospace" font-size="10" fill="#F59E0B" text-anchor="middle">WayLucid</text>
+        <text x="255" y="220" font-family="'JetBrains Mono',monospace" font-size="10" fill="#F59E0B" text-anchor="middle">Hardware + IP</text>
+        <!-- Outer ring: green = active, purple = warm -->
+        <rect x="170" y="38" width="118" height="34" rx="4" fill="rgba(16,185,129,.06)" stroke="rgba(16,185,129,.38)" stroke-width="1"/>
+        <text x="229" y="52" font-family="'JetBrains Mono',monospace" font-size="10" fill="#10B981" text-anchor="middle">NVIDIA Inception</text>
+        <text x="229" y="65" font-family="'JetBrains Mono',monospace" font-size="10" fill="#10B981" text-anchor="middle">Active ✓</text>
+        <rect x="572" y="38" width="110" height="34" rx="4" fill="rgba(16,185,129,.06)" stroke="rgba(16,185,129,.38)" stroke-width="1"/>
+        <text x="627" y="52" font-family="'JetBrains Mono',monospace" font-size="10" fill="#10B981" text-anchor="middle">AWS Activate</text>
+        <text x="627" y="65" font-family="'JetBrains Mono',monospace" font-size="10" fill="#10B981" text-anchor="middle">Active ✓</text>
+        <rect x="578" y="316" width="118" height="34" rx="4" fill="rgba(124,58,237,.1)" stroke="rgba(124,58,237,.35)" stroke-width="1"/>
+        <text x="637" y="330" font-family="'JetBrains Mono',monospace" font-size="10" fill="#A855F7" text-anchor="middle">ACA · City PHX</text>
+        <text x="637" y="343" font-family="'JetBrains Mono',monospace" font-size="10" fill="#A855F7" text-anchor="middle">Warm Interest</text>
+        <rect x="162" y="316" width="118" height="34" rx="4" fill="rgba(124,58,237,.1)" stroke="rgba(124,58,237,.35)" stroke-width="1"/>
+        <text x="221" y="330" font-family="'JetBrains Mono',monospace" font-size="10" fill="#A855F7" text-anchor="middle">Cosics + Founding</text>
+        <text x="221" y="343" font-family="'JetBrains Mono',monospace" font-size="10" fill="#A855F7" text-anchor="middle">Sponsors</text>
+        <!-- edge labels -->
+        <text x="28" y="128" font-family="'JetBrains Mono',monospace" font-size="8" fill="rgba(168,85,247,.45)" text-anchor="middle">OUTER</text>
+        <text x="28" y="139" font-family="'JetBrains Mono',monospace" font-size="8" fill="rgba(168,85,247,.45)" text-anchor="middle">ORBIT</text>
+        <text x="832" y="128" font-family="'JetBrains Mono',monospace" font-size="8" fill="rgba(245,158,11,.45)" text-anchor="middle">INNER</text>
+        <text x="832" y="139" font-family="'JetBrains Mono',monospace" font-size="8" fill="rgba(245,158,11,.45)" text-anchor="middle">ORBIT</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- KPIs -->
+<section>
+  <div class="container">
+    <div class="sh">
+      <span class="lbl">Success Metrics</span>
+      <h2>How We Know <em>It's Working</em></h2>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi-item"><div class="kpi-n">5</div><div class="kpi-l">Founding Studios<br>Month 2</div></div>
+      <div class="kpi-item"><div class="kpi-n">1</div><div class="kpi-l">Foundry Partner<br>Sponsor Month 3</div></div>
+      <div class="kpi-item"><div class="kpi-n">$50K</div><div class="kpi-l">Grants + Sponsors<br>Month 3</div></div>
+      <div class="kpi-item"><div class="kpi-n">1</div><div class="kpi-l">Game on <a href="https://store.steampowered.com" target="_blank" style="color:var(--gold);border-color:rgba(245,158,11,.3)">Steam</a><br>Month 12</div></div>
+      <div class="kpi-item"><div class="kpi-n">$172K</div><div class="kpi-l">WayLucid Revenue<br>Year 3 Target</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<section id="actions">
+  <div class="container">
+    <div class="sh">
+      <span class="lbl">Next Steps</span>
+      <h2>This Week. <em>Not Next Month.</em></h2>
+      <p>Everything is in place. Hardware is ready to order. Sponsors are in active conversations. The capital stack is warm. <strong>The only variable is the agreement. Every week without it is a week ASU or another university could move first — and in a first-mover market, second place doesn't get a trophy.</strong></p>
+    </div>
+
+    <div class="tbl">
+      <div class="act-head" style="grid-template-columns:44px 1fr 150px 130px;border-radius:var(--r-lg) var(--r-lg) 0 0">
+        <div class="ah">#</div>
+        <div class="ah">Action</div>
+        <div class="ah">Owner</div>
+        <div class="ah">When</div>
+      </div>
+      <div class="act-row hot" style="grid-template-columns:44px 1fr 150px 130px">
+        <div class="adn">1</div>
+        <div class="ad"><strong>20-minute alignment meeting — this week</strong><span>Everything is ready to move. The longer this sits unsigned, the more the first-mover window compresses. 20 minutes locks the framework and gets the MOU into legal.</span></div>
+        <div class="ad"><span class="badge b-go">Brenden + Connor</span></div>
+        <div class="ad"><strong>TODAY / TOMORROW</strong></div>
+      </div>
+      <div class="act-row hot" style="grid-template-columns:44px 1fr 150px 130px">
+        <div class="adn">2</div>
+        <div class="ad"><strong>Cosics founding sponsor meeting</strong><span>$7,500/yr community partner. Plant the Bobby warehouse conversation for Phase 2.</span></div>
+        <div class="ad"><span class="badge b-go">Brenden</span></div>
+        <div class="ad"><strong>THIS WEEK</strong></div>
+      </div>
+      <div class="act-row" style="grid-template-columns:44px 1fr 150px 130px">
+        <div class="adn">3</div>
+        <div class="ad"><strong>File <a href="https://www.nvidia.com/en-us/startups/" target="_blank">NVIDIA Inception</a> hardware program application</strong><span>Membership is active. Educational deployment = hardware grants. Don't leave this on the table.</span></div>
+        <div class="ad"><span class="badge b-pu">Brenden</span></div>
+        <div class="ad"><strong>Week 1</strong></div>
+      </div>
+      <div class="act-row" style="grid-template-columns:44px 1fr 150px 130px">
+        <div class="adn">4</div>
+        <div class="ad"><strong>Activate <a href="https://aws.amazon.com/activate/" target="_blank">AWS</a> credits for hub infrastructure</strong><span>Already enrolled. Deploy for model hosting and student studio cloud pipelines. Zero cash outlay.</span></div>
+        <div class="ad"><span class="badge b-pu">Brenden</span></div>
+        <div class="ad"><strong>Week 1</strong></div>
+      </div>
+      <div class="act-row" style="grid-template-columns:44px 1fr 150px 130px">
+        <div class="adn">5</div>
+        <div class="ad"><strong>Schedule <a href="https://www.azcommerce.com/" target="_blank">ACA</a> + <a href="https://www.phoenix.gov/econdev" target="_blank">City of PHX</a> intro meetings</strong><span>Both confirmed interest. Get on calendars before month-end. Bring the Grand Canyon Gaming + AI Hub one-pager.</span></div>
+        <div class="ad"><span class="badge b-pu">Brenden</span></div>
+        <div class="ad"><strong>Week 1–2</strong></div>
+      </div>
+      <div class="act-row" style="grid-template-columns:44px 1fr 150px 130px">
+        <div class="adn">6</div>
+        <div class="ad"><strong>Submit <a href="https://www.unrealengine.com/en-US/megagrants" target="_blank">Epic MegaGrants</a> + <a href="https://unity.com/humanity" target="_blank">Unity for Humanity</a> applications</strong><span>Rolling applications, no hard deadline. But first-mover advantage in AZ is real — file now.</span></div>
+        <div class="ad"><span class="badge b-mu">Brenden</span></div>
+        <div class="ad"><strong>Week 2</strong></div>
+      </div>
+      <div class="act-row" style="grid-template-columns:44px 1fr 150px 130px;border-radius:0 0 var(--r-lg) var(--r-lg)">
+        <div class="adn">7</div>
+        <div class="ad"><strong>Draft MOU for GCU legal review</strong><span>WayLucid drafts. Hardware ownership clause, IP clause, WayLucid retains all operating revenue, 30-day hardware removal notice. Connor routes to legal.</span></div>
+        <div class="ad"><span class="badge b-mu">WL + GCU</span></div>
+        <div class="ad"><strong>Week 2–4</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fi">
+    <span>WAYLUCID INC. × <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank">GCU CANYON VENTURES</a> · GC GAMING + AI HUB · MARCH 2026</span>
+    <span><a href="https://app.waylucid.com" target="_blank">APP.WAYLUCID.COM</a> · 221 E. INDIANOLA AVE., PHOENIX AZ 85012</span>
+  </div>
+</footer>
+
+</body>
+</html>
