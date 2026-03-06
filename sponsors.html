@@ -201,12 +201,18 @@ footer{padding:24px 0;border-top:1px solid rgba(55,65,81,.4);margin-top:16px}
 
 @media(max-width:1024px){.container,.fi,.nav-inner{padding-left:32px;padding-right:32px}.tier-wrap{grid-template-columns:1fr}}
 @media(max-width:768px){.potential-wrap,.why-grid{grid-template-columns:1fr}.stat-bar{grid-template-columns:1fr 1fr}.comp-head,.comp-row{grid-template-columns:1fr}.cd:not(:first-child){border-left:none}.cta-strip{grid-template-columns:1fr}.cta-actions{align-items:flex-start}.container,.fi,.nav-inner{padding-left:20px;padding-right:20px}}
+
+.tier-cta{display:block;width:100%;margin-top:20px;padding:14px 20px;background:linear-gradient(135deg,var(--pl),var(--ps));color:#fff;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:none;border-radius:8px;text-align:center;transition:opacity .2s,transform .2s;cursor:pointer}
+.tier-cta:hover{opacity:.85;transform:translateY(-1px);color:#fff;border:none}
+.t-gold .tier-cta{background:linear-gradient(135deg,#d4a017,#f5c842)}
+.t-gold .tier-cta{color:#1a1a1a}
+.t-platinum .tier-cta{background:linear-gradient(135deg,#4a4a6a,#7c5cbf)}
 </style>
 </head>
 <body>
 <script>
 (function() {
-  var PASSWORD = "GCUxWLxSupercomputer";
+  var PASSWORD = "GCUxWLxSupercomputer-Sponsors";
   var SESSION_KEY = "wl_hub_auth";
   if (sessionStorage.getItem(SESSION_KEY) === "1") return;
   document.documentElement.style.overflow = "hidden";
@@ -240,7 +246,7 @@ footer{padding:24px 0;border-top:1px solid rgba(55,65,81,.4);margin-top:16px}
 
 <nav class="nav">
   <div class="nav-inner">
-    <a href="https://app.waylucid.com" class="nav-logo clean" target="_blank">GC GAMING + AI HUB</a>
+    <a href="https://www.waylucid.com" class="nav-logo clean" target="_blank">GC GAMING + AI HUB</a>
     <div class="nav-links">
       <a href="#why">Why Now</a>
       <a href="#packages">Packages</a>
@@ -259,17 +265,17 @@ footer{padding:24px 0;border-top:1px solid rgba(55,65,81,.4);margin-top:16px}
   <div class="container">
     <div class="eyebrow">
       <div class="eline"></div>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--ps);text-transform:uppercase">Grand Canyon Gaming + AI Hub · <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank" style="color:var(--ps);border-color:rgba(192,132,252,.3)">GCU Canyon Ventures</a> × <a href="https://app.waylucid.com" target="_blank" style="color:var(--ps);border-color:rgba(192,132,252,.3)">WayLucid</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--ps);text-transform:uppercase">Grand Canyon Gaming + AI Hub · <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank" style="color:var(--ps);border-color:rgba(192,132,252,.3)">GCU Canyon Ventures</a> × <a href="https://www.waylucid.com" target="_blank" style="color:var(--ps);border-color:rgba(192,132,252,.3)">WayLucid</a></span>
       <div class="eline"></div>
     </div>
     <h1 class="hero-h1">The Thing<br>Everyone in PHX<br>Will Be <em>Talking About.</em></h1>
-    <p class="hero-sub">Arizona's first AI-native gaming hub — built at <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank">GCU</a>, operated by <a href="https://app.waylucid.com" target="_blank">WayLucid</a>. 25,000 students. Real AI compute. <strong>Three sponsorship tiers, starting at $2,500/year.</strong> GCU's 501(c)(3) makes every dollar tax-deductible. <strong>The founding cohort closes the moment GCU signs — which is happening now. There is no later version of this conversation at these prices.</strong></p>
+    <p class="hero-sub">Arizona's first AI-native gaming hub — built at <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank">GCU</a>, operated by <a href="https://www.waylucid.com" target="_blank">WayLucid</a>. 25,000 students. Real AI compute. <strong>Three sponsorship tiers, starting at $2,500/year.</strong> GCU's 501(c)(3) makes every dollar tax-deductible. <strong>The founding cohort closes the moment GCU signs — which is happening now. There is no later version of this conversation at these prices.</strong></p>
     <div class="stat-bar">
       <div class="sbi"><div class="sbi-n g">25K+</div><div class="sbi-l"><a href="https://www.gcu.edu" target="_blank" style="color:var(--mut);border:none">GCU Student Pipeline</a></div></div>
       <div class="sbi"><div class="sbi-n p">$2,500</div><div class="sbi-l">Entry · Silver Tier</div></div>
       <div class="sbi"><div class="sbi-n g">$5,000</div><div class="sbi-l">Mid · Gold Tier</div></div>
       <div class="sbi"><div class="sbi-n s">$10,000</div><div class="sbi-l">Premium · Platinum Tier</div></div>
-      <div class="sbi"><div class="sbi-n gr">501(c)(3)</div><div class="sbi-l">All Contributions Tax-Deductible</div></div>
+      
     </div>
   </div>
 </div>
@@ -323,7 +329,7 @@ footer{padding:24px 0;border-top:1px solid rgba(55,65,81,.4);margin-top:16px}
         <div class="tier-flag">Community Partner</div>
         <div class="tier-price-label">Annual Commitment</div>
         <div class="tier-price">$2,500</div>
-        <div class="tier-price-sub">Per year · Tax-deductible via <a href="https://www.gcu.edu" target="_blank" style="color:var(--mut)">GCU 501(c)(3)</a><br>Rate locked 3 years · Founding cohort only</div>
+        <div class="tier-price-sub">Per year · Rate locked 3 years · Founding cohort only</div>
         <div class="tier-name">The Room</div>
         <ul class="tier-items">
           <li><span>Logo on Grand Canyon Gaming + AI Hub website and digital presence</span></li>
@@ -334,6 +340,7 @@ footer{padding:24px 0;border-top:1px solid rgba(55,65,81,.4);margin-top:16px}
           <li><span><a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank" style="color:var(--mut)">Canyon Ventures</a> community network inclusion</span></li>
           <li><strong>Rate locked for 3 years</strong> (market rate post-launch: $5K+/yr)</li>
         </ul>
+        <a href="https://buy.stripe.com/cNieVddgaaAx7YEbzFds40h" target="_blank" class="tier-cta">Secure My Spot — $2,500/yr →</a>
       </div>
 
       <!-- GOLD / $5,000 -->
@@ -343,7 +350,7 @@ footer{padding:24px 0;border-top:1px solid rgba(55,65,81,.4);margin-top:16px}
         <div class="tier-flag">Studio Sponsor</div>
         <div class="tier-price-label">Annual Commitment</div>
         <div class="tier-price">$5,000</div>
-        <div class="tier-price-sub">Per year · Tax-deductible via <a href="https://www.gcu.edu" target="_blank" style="color:var(--mut)">GCU 501(c)(3)</a><br>Rate locked 3 years · Founding cohort only</div>
+        <div class="tier-price-sub">Per year · Rate locked 3 years · Founding cohort only</div>
         <div class="tier-name">The Table</div>
         <ul class="tier-items">
           <li><strong>Everything in Silver</strong></li>
@@ -354,6 +361,7 @@ footer{padding:24px 0;border-top:1px solid rgba(55,65,81,.4);margin-top:16px}
           <li><span>Invitation to Grand Canyon Gaming + AI Hub quarterly sponsor briefings</span></li>
           <li><strong>Rate locked for 3 years</strong> (market rate post-launch: $10K+/yr)</li>
         </ul>
+        <a href="https://buy.stripe.com/7sY4gzcc68sp6UAeLRds40i" target="_blank" class="tier-cta">Secure My Spot — $5,000/yr →</a>
       </div>
 
       <!-- PLATINUM / $10,000 -->
@@ -362,7 +370,7 @@ footer{padding:24px 0;border-top:1px solid rgba(55,65,81,.4);margin-top:16px}
         <div class="tier-flag">Foundry Partner</div>
         <div class="tier-price-label">Annual Commitment</div>
         <div class="tier-price">$10,000</div>
-        <div class="tier-price-sub">Per year · Tax-deductible via <a href="https://www.gcu.edu" target="_blank" style="color:var(--mut)">GCU 501(c)(3)</a><br>Rate locked 3 years · Founding cohort only</div>
+        <div class="tier-price-sub">Per year · Rate locked 3 years · Founding cohort only</div>
         <div class="tier-name">The Name on the Wall</div>
         <ul class="tier-items">
           <li><strong>Everything in Gold</strong></li>
@@ -374,7 +382,9 @@ footer{padding:24px 0;border-top:1px solid rgba(55,65,81,.4);margin-top:16px}
           <li><span>Co-branding on all major Grand Canyon Gaming + AI Hub press and announcements</span></li>
           <li><strong>Rate locked for 3 years</strong> (market rate post-launch: $25K+/yr)</li>
         </ul>
-      </div>
+
+        <a href="https://buy.stripe.com/dRm9ATekegYVceU339ds40j" target="_blank" class="tier-cta">Secure My Spot — $10,000/yr →</a>
+      </div>>
 
     </div>
   </div>
@@ -724,7 +734,7 @@ footer{padding:24px 0;border-top:1px solid rgba(55,65,81,.4);margin-top:16px}
         </a>
       </div>
       <div style="background:var(--bg1);padding:28px;text-align:center;border-top:2px solid var(--ps)">
-        <a href="https://app.waylucid.com/business/pricing" target="_blank" class="clean" style="display:flex;flex-direction:column;align-items:center;gap:10px">
+        <a href="https://www.waylucid.com/business/pricing" target="_blank" class="clean" style="display:flex;flex-direction:column;align-items:center;gap:10px">
           <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--ps)">LUCIDCORE CRM</div>
           <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ps);letter-spacing:.12em;text-transform:uppercase">Production Ready ✓</div>
           <div style="font-size:12px;color:var(--mut);line-height:1.4">Full hub operations, studio tracking, and sponsor management software — already built.</div>
@@ -739,7 +749,7 @@ footer{padding:24px 0;border-top:1px solid rgba(55,65,81,.4);margin-top:16px}
       </div>
       <div class="cta-actions">
         <a href="/cdn-cgi/l/email-protection#66041403080203082611071f0a13050f024805090b591513040c0305125b2507081f09084620091401034635160908150914150e0f164684e6f2463d3f0913144625090b1607081f3b" class="btn-w">Get In Touch</a>
-        <a href="https://app.waylucid.com/business/pricing" target="_blank" class="btn-o">See WayLucid Products</a>
+        <a href="https://www.waylucid.com/business/pricing" target="_blank" class="btn-o">See WayLucid Products</a>
         <a href="https://wl-madhacker.github.io/beacon-dashboard/" target="_blank" class="btn-o">Trajectory Dashboard</a>
         <div class="cta-meta"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3f5d4d5a515b5a517f485e46534a5c565b115c5052">[email&#160;protected]</a> · 221 E. INDIANOLA AVE., PHOENIX AZ 85012</div>
       </div>
@@ -749,4 +759,4 @@ footer{padding:24px 0;border-top:1px solid rgba(55,65,81,.4);margin-top:16px}
 
 <footer>
   <div class="fi">
-    <span>GC GAMING + AI HUB · <a href="https://app.waylucid.com" target="_blank">WAYLUCID INC.</a> × <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank">GCU CANYON V
+    <span>GC GAMING + AI HUB · <a href="https://www.waylucid.com" target="_blank">WAYLUCID INC.</a> × <a href="https://www.gcu.edu/college-of-business/canyon-ventures" target="_blank">GCU CANYON V
